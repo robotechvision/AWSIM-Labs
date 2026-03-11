@@ -43,7 +43,7 @@ namespace RGLUnityPlugin
         public static extern int rgl_mesh_destroy(IntPtr mesh);
 
         [DllImport("RobotecGPULidar")]
-        public static extern int rgl_mesh_update_vertices(IntPtr mesh, IntPtr vertices, int vertex_count);
+        public static extern int rgl_entity_apply_external_animation(IntPtr entity, IntPtr vertices, int vertex_count);
 
         [DllImport("RobotecGPULidar")]
         public static extern int rgl_entity_create(out IntPtr entity, IntPtr scene, IntPtr mesh);
@@ -52,7 +52,7 @@ namespace RGLUnityPlugin
         public static extern int rgl_entity_destroy(IntPtr entity);
 
         [DllImport("RobotecGPULidar")]
-        public static extern int rgl_entity_set_pose(IntPtr entity, IntPtr local_to_world_tf);
+        public static extern int rgl_entity_set_transform(IntPtr entity, IntPtr local_to_world_tf);
 
         [DllImport("RobotecGPULidar")]
         public static extern int rgl_entity_set_id(IntPtr entity, int id);
@@ -100,7 +100,7 @@ namespace RGLUnityPlugin
         public static extern int rgl_node_points_yield(ref IntPtr node, IntPtr fields, int field_count);
 
         [DllImport("RobotecGPULidar")]
-        public static extern int rgl_node_points_compact(ref IntPtr node);
+        public static extern int rgl_node_points_compact_by_field(ref IntPtr node, RGLField field);
 
         [DllImport("RobotecGPULidar")]
         public static extern int rgl_node_points_downsample(ref IntPtr node, float leaf_size_x, float leaf_size_y, float leaf_size_z);
@@ -441,7 +441,7 @@ namespace RGLUnityPlugin
 
         public static void NodePointsCompact(ref IntPtr node)
         {
-            CheckErr(rgl_node_points_compact(ref node));
+            CheckErr(rgl_node_points_compact_by_field(ref node, RGLField.IS_HIT_I32));
         }
 
         public static void NodePointsDownSample(ref IntPtr node, Vector3 leafDims)

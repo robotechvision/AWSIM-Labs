@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: b37d9bd5233228c399dd21e685832b60
+guid: 77260f44dcbe30862b0a825b794f516d
 PluginImporter:
   externalObjects: {}
   serializedVersion: 2
@@ -11,6 +11,12 @@ PluginImporter:
   isExplicitlyReferenced: 0
   validateReferences: 1
   platformData:
+  - first:
+      Android: Android
+    second:
+      enabled: 0
+      settings:
+        Is16KbAligned: false
   - first:
       Any: 
     second:
